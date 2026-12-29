@@ -68,8 +68,9 @@ const LoginPage = () => {
         case "auth/user-not-found":
           setError("No account found with this email.");
           break;
+        case "auth/invalid-credential":
         case "auth/wrong-password":
-          setError("Incorrect password.");
+          setError("Test email or password is incorrect.");
           break;
         case "auth/invalid-email":
           setError("Invalid email address.");
@@ -99,7 +100,7 @@ const LoginPage = () => {
 
         <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8">
           {error && (
-            <div className="mb-6 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg flex items-start gap-3">
+            <div role="alert" className="mb-6 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg flex items-start gap-3">
               <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 mt-0.5" />
               <p className="text-red-600 dark:text-red-400 font-medium">
                 {error}
@@ -110,7 +111,7 @@ const LoginPage = () => {
           <form onSubmit={handleSubmit}>
             <div className="space-y-6">
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label htmlFor="demo-login-email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   Email Address
                 </label>
                 <div className="relative">
@@ -118,6 +119,8 @@ const LoginPage = () => {
                   <input
                     type="email"
                     name="email"
+                    id="demo-login-email"
+                    autoComplete="username"
                     value={formData.email}
                     onChange={handleChange}
                     required
@@ -128,7 +131,7 @@ const LoginPage = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label htmlFor="demo-login-password" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   Password
                 </label>
                 <div className="relative">
@@ -136,6 +139,8 @@ const LoginPage = () => {
                   <input
                     type="password"
                     name="password"
+                    id="demo-login-password"
+                    autoComplete="current-password"
                     value={formData.password}
                     onChange={handleChange}
                     required

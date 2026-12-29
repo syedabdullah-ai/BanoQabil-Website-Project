@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { createUserWithEmailAndPassword, deleteUser, signOut } from "firebase/auth";
 import { doc, setDoc, serverTimestamp } from "firebase/firestore";
@@ -10,11 +10,13 @@ const field = "w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gr
 const RegistrationPage = () => {
   const navigate = useNavigate();
   const [params] = useSearchParams();
+  const courseParam = params.get('course') || '';
   const { items: courses, loading: coursesLoading, connected, error: catalogError } = useCatalog("courses");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
-  const [formData, setFormData] = useState({ fullName: "", email: "", password: "", confirmPassword: "", courseInterest: params.get("course") || "", agreed: false });
+  const [formData, setFormData] = useState({ fullName: "", email: "", password: "", confirmPassword: "", courseInterest: courseParam, agreed: false });
+  useEffect(()=>{setFormData(prev=>({...prev,courseInterest:courseParam}));},[courseParam]);
   const handleChange = ({target:{name,value,type,checked}}) => setFormData(prev => ({...prev, [name]:type==="checkbox"?checked:value}));
 
   const handleSubmit = async e => {
@@ -62,7 +64,7 @@ const RegistrationPage = () => {
             <label>Test email<input className={field} name="email" type="email" autoComplete="email" required value={formData.email} onChange={handleChange} placeholder="test@example.com"/></label>
           </div>
           <h2 className="text-xl font-semibold mb-4 flex gap-2"><BookOpen/> Sample course</h2>
-          <label>Course<select className={field+" mb-8"} name="courseInterest" required disabled={coursesLoading || !connected || !courses.length} value={formData.courseInterest} onChange={handleChange}><option value="">{coursesLoading?"Loading courses...":courses.length?"Select a demo course":"No courses available"}</option>{courses.map(course => <option key={course.id} value={course.id}>{course.name}</option>)}</select></label>
+          <label>Course<select className={field+" mb-8"} name="courseInterest" required disabled={coursesLoading || !connected || !courses.length} value={courses.some(c=>c.id===formData.courseInterest)?formData.courseInterest:""} onChange={handleChange}><option value="">{coursesLoading?"Loading courses...":courses.length?"Select a demo course":"No courses available"}</option>{courses.map(course => <option key={course.id} value={course.id}>{course.name}</option>)}</select></label>
           <div className="grid md:grid-cols-2 gap-4 mb-6">
             <label>Password<input className={field} type="password" name="password" required minLength={8} autoComplete="new-password" value={formData.password} onChange={handleChange}/></label>
             <label>Confirm password<input className={field} type="password" name="confirmPassword" required minLength={8} autoComplete="new-password" value={formData.confirmPassword} onChange={handleChange}/></label>

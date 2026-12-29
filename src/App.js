@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import AOS from "aos";
 import "aos/dist/aos.css";
@@ -29,9 +29,9 @@ function App() {
 
   return (
     <>
-      <ProChatBot />
       <ThemeProvider>
         <Router>
+          <ProChatBot />
           <ScrollToTop />
           <Layout>
             <Routes>
@@ -45,6 +45,7 @@ function App() {
               <Route path="/register" element={<RegistrationPage />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="*" element={<div className="container-custom py-20 text-center"><h1 className="text-3xl mb-3">Page not found</h1><p className="mb-6">This page is not part of the portfolio demo.</p><Link className="btn-primary inline-block" to="/">Go home</Link></div>} />
             </Routes>
           </Layout>
         </Router>
