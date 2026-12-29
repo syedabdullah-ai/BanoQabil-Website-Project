@@ -2,11 +2,10 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import heroImage from '../../assets/images/hero/hero.png'
 
 const Hero = () => {
   return (
-    <section className="pt-24 pb-16 md:pt-32 md:pb-24 relative overflow-hidden">
+    <section className="pt-14 pb-16 md:pt-20 md:pb-24 relative overflow-hidden">
       {/* Background Gradient */}
       <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-900 dark:to-blue-900/20" />
       
@@ -56,12 +55,12 @@ const Hero = () => {
           >
             <div className="relative">
               <img
-                src= {heroImage}
-                alt="Students learning IT skills"
-                className="rounded-2xl shadow-2xl"
+                src="/course-images/learning-lab.svg"
+                alt="Illustration of a digital learning dashboard and code editor"
+                className="w-full rounded-2xl shadow-2xl" width="840" height="560"
               />
               {/* Floating Card */}
-              <div className="absolute -bottom-6 -right-6 bg-white dark:bg-gray-800 rounded-xl p-6 shadow-xl max-w-xs">
+              <div className="absolute -bottom-6 right-2 md:-right-4 bg-white dark:bg-gray-800 rounded-xl p-3 sm:p-5 shadow-xl max-w-xs">
                 <div className="flex items-center space-x-3 mb-3">
                   <div className="w-12 h-12 bg-green-100 dark:bg-green-900/20 rounded-lg flex items-center justify-center">
                     <div className="text-green-600 dark:text-green-400 font-bold">Demo</div>
