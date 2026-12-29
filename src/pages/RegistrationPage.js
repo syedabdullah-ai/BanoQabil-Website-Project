@@ -51,7 +51,7 @@ const RegistrationPage = () => {
     } finally {setLoading(false);}
   };
 
-  return <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 dark:from-gray-900 dark:to-gray-800 pt-24 pb-16">
+  return <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 dark:from-gray-900 dark:to-gray-800 pt-10 md:pt-14 pb-16">
     <div className="container-custom max-w-4xl">
       <header className="text-center mb-8"><h1 className="text-3xl md:text-4xl font-bold mb-4">Demo Student Registration</h1><p className="text-gray-600 dark:text-gray-300">Unofficial portfolio project. This is not a real application to Bano Qabil. Use a test-only email and an alias, not real student personal information.</p></header>
       <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden md:flex">

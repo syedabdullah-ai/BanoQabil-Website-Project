@@ -13,7 +13,7 @@ const CoursesPage=()=>{
  const [category,setCategory]=useState(selected), [search,setSearch]=useState("");
  useEffect(()=>{setCategory(selected);},[selected]);
  const filtered=courses.filter(c=>(category==="all"||c.category===category)&&(`${c.name} ${c.description||""}`).toLowerCase().includes(search.trim().toLowerCase()));
- return <div className="pt-24 pb-16">
+ return <div className="pb-16">
    <section className="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-12"><div className="container-custom text-center"><h1 className="text-4xl md:text-5xl font-bold mb-4">Explore Sample Courses</h1><p className="text-xl opacity-90">A demonstration course catalog, not official Bano Qabil offerings.</p></div></section>
    <section className="section-padding"><div className="container-custom">
      {loading && <p role="status" className="text-center py-8">Loading courses…</p>}
