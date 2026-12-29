@@ -1,71 +1,32 @@
-# BanoQabil Website
+# BanoQabil Demo — unofficial student portfolio project
 
-This repository contains the BanoQabil marketing website built with React and Tailwind CSS. It showcases courses, campuses, faculty, news, and an admission workflow.
+A React educational portal demonstrating a Firebase-backed public fictional course/campus catalog, sample account registration, role restriction and owner approval. This project is not affiliated with or operated by Bano Qabil, and is not a real admissions service. Do not enter student records, real phone numbers, addresses, date of birth or identity documents. Use a test-only email and alias.
 
-**Features**
-- Responsive, accessible landing pages built with React and Tailwind CSS
-- Hero, Services, Testimonials, Statistics, and CTA sections on the Home page
-- Courses listing and course preview components
-- Campuses listing with search and Google Maps directions
-- Faculty directory with filters and profile cards
-- News listing and detailed news pages (markdown support)
-- Contact and Registration pages with form handling
-- Authentication context and role-based utilities (Firebase)
-- Netlify functions for lightweight serverless features (in `netlify/functions`)
-- Dark mode support and theme context
-- Optimized production build (Create React App)
+## Owned Firebase setup (required for working registration)
+1. In a new Firebase project under your own account, stay on Spark, register a web app, enable **Email/Password** Authentication, create the default Cloud Firestore database in production mode, and publish the supplied `firestore.rules`. Do not use the old shared project.
+2. Copy `.env.example` to `.env` locally, and add the new Web app configuration. For Netlify, set the same `REACT_APP_FIREBASE_*` variables in site build environment settings. These are public web app identifiers; never put Firebase Admin service-account credentials into a browser build or this repository. Without the required four values, the UI shows sample-only catalog and disables registration.
+3. Seed only `src/firebase/demoCatalog.json` into the new project's Firestore. The console owner can create documents under `courses` and `campuses` using the IDs and fields in that JSON; to add an entry, use a new ID and the same field types. They are publicly readable, so never store private information in either collection. Courses need `active: true` to appear.
+4. Alternative authorized local seed: `node scripts/seed-catalog.cjs YOUR_NEW_PROJECT_ID` with owner Application Default Credentials (ADC configured locally with approved project access). It creates missing fictional catalog documents and preserves existing records. Never point it at someone else's database. No public/client catalog writes.
+5. For a new test signup, registration saves `users/{uid}` with alias, selected course, fixed student role and `status: "pending"`. Review that one test profile and change status to `success` through the authenticated Firebase project owner's console. The browser cannot self-approve accounts, modify roles, list all users or update catalogs. The owner can delete the test Authentication account/profile via the console after testing.
+6. Build and deploy the existing Netlify site only after testing. No server-side Firebase keys are needed. The old chatbot's private user lookup is removed; the visible widget is a local, non-AI demo helper.
 
-**Local Setup**
-1. Install dependencies:
-
+## Local build
 ```bash
-npm install
-```
-
-2. Start development server:
-
-```bash
+npm ci
 npm start
-```
-
-3. Build for production:
-
-```bash
 npm run build
 ```
+The SPA redirects file is included for Netlify deep links. Firebase config is injected at build time; rebuild after changing it.
 
-If you need to reproduce Netlify CI behavior locally (ensures ESLint warnings fail builds):
-
+## Security verification (local emulator only)
+Install test tooling locally as needed (do not publish credentials), then run:
 ```bash
-set CI=true&& npm run build   # Windows CMD
-$env:CI="true"; npm run build  # PowerShell
+npm install --no-save --package-lock=false @firebase/rules-unit-testing firebase-tools
+npx firebase emulators:exec --project demo-banoqabil-portfolio --only firestore "node scripts/rules-test.cjs"
 ```
+This exercises guest catalog access, owner-only profile creation and read, denial of cross-account reads, unauthorized catalog writes, privilege escalation and unexpected personal fields. Only the emulator's disabled-rules fixture simulates an owner's approval.
 
-**Environment & Deployment**
-- Put any secret keys in a `.env` file (do not commit it). Example variables:
-	- `REACT_APP_FIREBASE_API_KEY`
-	- `REACT_APP_FIREBASE_AUTH_DOMAIN`
+Manual smoke test in a new project's test environment: verify 6 sample course cards and 3 campus cards; search/filter; navigate Enroll → preselected course; signup a fictitious alias with a test-only email/password; verify pending status and rejection for login/dashboard; approve only the test profile in the owner console; sign in, check selected course on dashboard and reload; sign out and remove the test account and profile. Clear sample-only warning by configuring and seeding the new project, not by relaxing rules. If a failure leaves an incomplete Auth account, inspect and remove it through the owner's console before retry.
 
-- Netlify deploy:
-	- Build command: `npm run build`
-	- Publish directory: `build`
-	- If Netlify fails on lint warnings, you can set the environment variable `DISABLE_ESLINT_PLUGIN=true` in Site settings to bypass CRA lint plugin (not recommended long-term).
-
-**Tech Stack**
-- React 18 + Create React App
-- Tailwind CSS
-- Firebase (auth + firestore)
-- Netlify (hosting + functions)
-- MUI icons, lucide-react, framer-motion
-
-**Scripts**
-- `npm start` – start dev server
-- `npm run build` – production build
-- `npm test` – run tests
-
-**Contributing**
-- Create a branch for changes, commit, and open a PR.
-- Keep secrets out of the repo; use `.env` and Netlify environment variables.
-
-If you want, I can also add a short Features section inside the homepage or create a `FEATURES.md` file — which would you prefer? 
-
+## Scope
+No real admission or student record import. No migration from a former collaborator's Firebase project. No paid hosting services required for the prototype within Firebase/Netlify free usage quotas.

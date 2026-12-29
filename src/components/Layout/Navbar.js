@@ -19,7 +19,7 @@ const Navbar = () => {
     { name: 'Campuses', path: '/campuses' },
     { name: 'News', path: '/news' },
     { name: 'Contact', path: '/contact' },
-    { name: "Dashboart", path: "/login" }
+    { name: "Dashboard", path: "/login" }
   ];
 
   return (
@@ -31,11 +31,11 @@ const Navbar = () => {
             <div className="w-10 h-10 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
               <span className="text-white font-bold text-xl">B</span>
             </div>
-            <span className="text-2xl font-bold text-gradient">BanoQabil</span>
+            <span className="text-2xl font-bold text-gradient">BanoQabil Demo</span>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-6">
+          <div className="hidden lg:flex items-center space-x-4">
             {navItems.map((item) => (
               <Link
                 key={item.name}
@@ -67,12 +67,12 @@ const Navbar = () => {
               to="/register"
               className="btn-primary"
             >
-              Apply Now
+              Demo Signup
             </Link>
           </div>
 
           {/* Mobile menu button */}
-          <div className="md:hidden flex items-center space-x-4">
+          <div className="lg:hidden flex items-center space-x-4">
             <button
               onClick={toggleTheme}
               className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800"
@@ -117,11 +117,11 @@ const Navbar = () => {
                 </Link>
               ))}
               <Link
-                to="/contact"
+                to="/register"
                 onClick={() => setIsOpen(false)}
                 className="block px-3 py-2 btn-primary mt-4"
               >
-                Apply Now
+                Demo Signup
               </Link>
             </div>
           </div>

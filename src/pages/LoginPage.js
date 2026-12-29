@@ -25,6 +25,7 @@ const LoginPage = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    if (!auth || !db) { setError("Demo backend is unavailable."); return; }
     setLoading(true);
 
     try {
@@ -43,7 +44,7 @@ const LoginPage = () => {
       if (!userSnap.exists()) {
         // No profile found — sign out and show error
         await signOut(auth);
-        setError("User profile not found. Please contact support.");
+        setError("Demo profile not found. Ask the project owner before retrying.");
         return;
       }
 
@@ -56,11 +57,12 @@ const LoginPage = () => {
         // Not approved yet — sign out and inform user
         await signOut(auth);
         setError(
-          "Your account is pending approval. Please wait for admin to approve your registration.",
+          "This demo account is pending the project owner's approval.",
         );
       }
     } catch (error) {
-      console.error("Login error:", error);
+      try { await signOut(auth); } catch {}
+      console.error("Login error:", error.code);
 
       switch (error.code) {
         case "auth/user-not-found":
@@ -88,10 +90,10 @@ const LoginPage = () => {
       <div className="container-custom max-w-md">
         <div className="text-center mb-8">
           <h1 className="text-3xl font-bold text-gray-800 dark:text-white mb-2">
-            Welcome Back
+            Demo Account Login
           </h1>
           <p className="text-gray-600 dark:text-gray-300">
-            Login to your Bano Qabil account
+            Sign in with your test account. Not affiliated with or operated by Bano Qabil.
           </p>
         </div>
 
@@ -140,14 +142,6 @@ const LoginPage = () => {
                     className="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                     placeholder="Enter your password"
                   />
-                </div>
-                <div className="mt-2 text-right">
-                  <Link
-                    to="/forgot-password"
-                    className="text-sm text-blue-600 dark:text-blue-400 hover:underline"
-                  >
-                    Forgot password?
-                  </Link>
                 </div>
               </div>
 
