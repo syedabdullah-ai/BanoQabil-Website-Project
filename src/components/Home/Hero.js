@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Play } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import heroImage from '../../assets/images/hero/hero.png'
 
 const Hero = () => {
@@ -28,8 +28,7 @@ const Hero = () => {
             </h1>
             
             <p className="text-lg text-gray-600 dark:text-gray-300 mb-8">
-              BanoQabil is Pakistan's premier IT education platform, offering cutting-edge courses 
-              and training programs to help you build a successful career in technology.
+              An unofficial student-built portfolio demonstration of a course catalog, campus directory and secure test registration workflow. It is not an official education service or admissions portal.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4">
@@ -41,27 +40,11 @@ const Hero = () => {
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Link>
               
-              <button className="btn-secondary inline-flex items-center justify-center group">
-                <Play className="mr-2 w-5 h-5" />
-                Watch Intro
-              </button>
+              <Link to="/register" className="btn-secondary inline-flex items-center justify-center">Try Demo Signup</Link>
             </div>
             
             {/* Stats */}
-            <div className="mt-12 grid grid-cols-3 gap-4">
-              <div>
-                <div className="text-3xl font-bold text-blue-600 dark:text-blue-400">5000+</div>
-                <div className="text-sm text-gray-600 dark:text-gray-400">Students Trained</div>
-              </div>
-              <div>
-                <div className="text-3xl font-bold text-purple-600 dark:text-purple-400">50+</div>
-                <div className="text-sm text-gray-600 dark:text-gray-400">Courses</div>
-              </div>
-              <div>
-                <div className="text-3xl font-bold text-green-600 dark:text-green-400">95%</div>
-                <div className="text-sm text-gray-600 dark:text-gray-400">Success Rate</div>
-              </div>
-            </div>
+            <div className="mt-10 flex gap-4 flex-wrap text-blue-700 dark:text-blue-300 font-semibold"><span>React</span><span>Firebase Auth</span><span>Cloud Firestore</span></div>
           </motion.div>
           
           {/* Right Content - Hero Image */}
@@ -81,11 +64,11 @@ const Hero = () => {
               <div className="absolute -bottom-6 -right-6 bg-white dark:bg-gray-800 rounded-xl p-6 shadow-xl max-w-xs">
                 <div className="flex items-center space-x-3 mb-3">
                   <div className="w-12 h-12 bg-green-100 dark:bg-green-900/20 rounded-lg flex items-center justify-center">
-                    <div className="text-green-600 dark:text-green-400 font-bold">4.9</div>
+                    <div className="text-green-600 dark:text-green-400 font-bold">Demo</div>
                   </div>
                   <div>
-                    <div className="font-bold">Excellent Rating</div>
-                    <div className="text-sm text-gray-600 dark:text-gray-400">Based on 1000+ reviews</div>
+                    <div className="font-bold">Portfolio Project</div>
+                    <div className="text-sm text-gray-600 dark:text-gray-400">Fictional sample data</div>
                   </div>
                 </div>
               </div>

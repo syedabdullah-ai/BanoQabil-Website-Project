@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function own(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    match /courses/{courseId} {
+      // Only sample catalog information is public. All writes use owner console/IAM.
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+    match /campuses/{campusId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+    match /users/{uid} {
+      allow get: if own(uid);
+      allow list: if false;
+      allow create: if own(uid)
+        && request.resource.data.keys().hasAll(['uid','fullName','courseId','roleId','roleName','status','createdAt'])
+        && request.resource.data.keys().hasOnly(['uid','fullName','courseId','roleId','roleName','status','createdAt'])
+        && request.resource.data.uid == uid
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() > 0
+        && request.resource.data.fullName.size() <= 100
+        && request.resource.data.courseId is string
+        && request.resource.data.courseId.size() > 0
+        && request.resource.data.courseId.size() <= 100
+        && exists(/databases/$(database)/documents/courses/$(request.resource.data.courseId))
+        && get(/databases/$(database)/documents/courses/$(request.resource.data.courseId)).data.active == true
+        && request.resource.data.roleId == 'students'
+        && request.resource.data.roleName == 'students'
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

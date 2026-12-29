@@ -1,0 +1,113 @@
+{
+  "courses": {
+    "web-demo": {
+      "name": "Full Stack Web Development",
+      "category": "web",
+      "description": "Illustrative curriculum covering React, APIs, and modern web development.",
+      "duration": "6 weeks (demo)",
+      "level": "Beginner",
+      "features": [
+        "HTML & CSS",
+        "JavaScript",
+        "React",
+        "REST APIs"
+      ],
+      "active": true
+    },
+    "mobile-demo": {
+      "name": "Mobile App Development",
+      "category": "mobile",
+      "description": "Sample mobile app development track with UI and navigation.",
+      "duration": "4 weeks (demo)",
+      "level": "Beginner",
+      "features": [
+        "Mobile UI",
+        "Navigation",
+        "React Native"
+      ],
+      "active": true
+    },
+    "ai-demo": {
+      "name": "Artificial Intelligence",
+      "category": "ai",
+      "description": "Sample introduction to Python, supervised learning, and model evaluation.",
+      "duration": "8 weeks (demo)",
+      "level": "Beginner",
+      "features": [
+        "Python",
+        "Machine Learning",
+        "Model Evaluation"
+      ],
+      "active": true
+    },
+    "data-demo": {
+      "name": "Data Science & Analytics",
+      "category": "data",
+      "description": "Illustrative data exploration and visualization curriculum.",
+      "duration": "6 weeks (demo)",
+      "level": "Beginner",
+      "features": [
+        "Pandas",
+        "Data Cleaning",
+        "Visualization"
+      ],
+      "active": true
+    },
+    "design-demo": {
+      "name": "UI/UX Design",
+      "category": "design",
+      "description": "Sample design track focused on user journeys and prototyping.",
+      "duration": "4 weeks (demo)",
+      "level": "Beginner",
+      "features": [
+        "Wireframes",
+        "Prototyping",
+        "Accessibility"
+      ],
+      "active": true
+    },
+    "python-demo": {
+      "name": "Python Programming",
+      "category": "programming",
+      "description": "Example programming track for learning Python and problem solving.",
+      "duration": "4 weeks (demo)",
+      "level": "Beginner",
+      "features": [
+        "Python Basics",
+        "Functions",
+        "Projects"
+      ],
+      "active": true
+    }
+  },
+  "campuses": {
+    "central-demo": {
+      "name": "Central Learning Lab (Demo)",
+      "address": "Fictional central Karachi location; no physical campus",
+      "facilities": [
+        "Computer Lab",
+        "Projector",
+        "Wi-Fi"
+      ],
+      "active": true
+    },
+    "east-demo": {
+      "name": "East Learning Lab (Demo)",
+      "address": "Fictional eastern Karachi location; no physical campus",
+      "facilities": [
+        "Computer Lab",
+        "Study Space"
+      ],
+      "active": true
+    },
+    "south-demo": {
+      "name": "South Learning Lab (Demo)",
+      "address": "Fictional southern Karachi location; no physical campus",
+      "facilities": [
+        "Computer Lab",
+        "Projector"
+      ],
+      "active": true
+    }
+  }
+}

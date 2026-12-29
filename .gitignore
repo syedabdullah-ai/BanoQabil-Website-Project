@@ -25,3 +25,7 @@ yarn-error.log*
 
 # Local Netlify folder
 .netlify
+
+# Local Firebase debug/config credentials
+firebase-debug.log
+*-firebase-adminsdk-*.json

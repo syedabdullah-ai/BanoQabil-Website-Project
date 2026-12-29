@@ -1,89 +1,31 @@
-import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { auth, db } from "../firebase/config";
-import { onAuthStateChanged, signOut } from "firebase/auth";
-import { doc, getDoc } from "firebase/firestore";
-
-const DashboardPage = () => {
-  const navigate = useNavigate();
-  const [authUser, setAuthUser] = useState(null);
-  const [userData, setUserData] = useState(null);
-
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
-      if (currentUser) {
-        setAuthUser(currentUser);
-
-        // Fetch user data from Firestore
-        const userDoc = await getDoc(doc(db, "users", currentUser.uid));
-
-        if (userDoc.exists()) {
-          setUserData(userDoc.data());
-        }
-      } else {
-        navigate("/login");
-      }
-    });
-
-    return () => unsubscribe();
-  }, [navigate]);
-
-  const handleLogout = async () => {
-    try {
-      await signOut(auth);
-      navigate("/login");
-    } catch (error) {
-      console.error("Logout error:", error);
-    }
-  };
-
-  if (!authUser || !userData) {
-    return <div className="pt-24 text-center">Loading...</div>;
-  }
-
-  return (
-    <div className="pt-24 pb-16 min-h-screen bg-gray-100 dark:bg-gray-900">
-      <div className="container-custom max-w-6xl mx-auto px-4">
-        <h1 className="text-3xl font-bold mb-8 text-gray-800 dark:text-white">
-          Dashboard
-        </h1>
-
-        <div className="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-lg">
-          {/* Header */}
-          <div className="flex justify-between items-center mb-8">
-            <div>
-              <h2 className="text-xl font-semibold text-gray-800 dark:text-white">
-                Welcome, {userData.fullName}
-              </h2>
-              <p className="text-gray-600 dark:text-gray-300">
-                Student Dashboard
-              </p>
-            </div>
-
-            <button
-              onClick={handleLogout}
-              className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg transition-colors"
-            >
-              Logout
-            </button>
-          </div>
-
-          {/* Classroom Card */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div
-              onClick={() => navigate("/classroom")}
-              className="cursor-pointer bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl p-6 shadow-lg hover:scale-105 transition-all duration-300"
-            >
-              <h3 className="text-xl font-bold mb-2">My Classroom</h3>
-              <p className="opacity-90">
-                Access your lectures, materials and assignments
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+import React,{useEffect,useState} from "react";
+import {Link} from "react-router-dom";
+import {auth,db} from "../firebase/config";
+import {onAuthStateChanged,signOut} from "firebase/auth";
+import {doc,getDoc} from "firebase/firestore";
+const DashboardPage=()=>{
+ const [state,setState]=useState({loading:true,profile:null,course:null,error:""});
+ useEffect(()=>{
+  if (!auth || !db) {setState({loading:false,profile:null,course:null,error:"Demo backend unavailable."});return;}
+  let live=true, generation=0;
+  const unsubscribe=onAuthStateChanged(auth,async user=>{
+   const run=++generation;
+   const update=value=>{if(live&&run===generation)setState(value)};
+   update({loading:true,profile:null,course:null,error:""});
+   if(!user){update({loading:false,profile:null,course:null,error:"Sign in to a test account."});return;}
+   try{
+    const snap=await getDoc(doc(db,"users",user.uid));
+    const profile=snap.exists()?snap.data():null;
+    if (!profile || profile.status!=="success"){update({loading:false,profile:null,course:null,error:profile?"This demo account is pending owner approval.":"Demo profile not found."});return;}
+    const courseSnap=await getDoc(doc(db,"courses",profile.courseId));
+    update({loading:false,profile,course:courseSnap.exists()?courseSnap.data():null,error:""});
+   }catch{update({loading:false,profile:null,course:null,error:"The demo profile could not be loaded. Please retry."})}
+  });
+  return()=>{live=false;unsubscribe()};
+ },[]);
+ const logout=async()=>{try{await signOut(auth);}catch{setState({loading:false,profile:null,course:null,error:"Sign-out failed. Please reload."})}};
+ return <div className="pt-24 pb-16 min-h-screen bg-gray-100 dark:bg-gray-900"><div className="container-custom max-w-6xl mx-auto"><h1 className="text-3xl font-bold mb-8">Demo Dashboard</h1><div className="bg-white dark:bg-gray-800 rounded-lg p-8 shadow-lg">
+  {state.loading?<p>Loading demo profile…</p>:state.error?<><p role="alert" className="mb-4">{state.error}</p><Link to="/login" className="btn-primary">Login</Link>{auth?.currentUser&&<button className="ml-4 btn-secondary" onClick={logout}>Logout</button>}</>:<><div className="flex justify-between gap-4"><div><h2 className="text-2xl font-bold">Welcome, {state.profile.fullName}</h2><p className="text-gray-600 dark:text-gray-300">Approved demo account. This is not a real student account.</p></div><button onClick={logout} className="btn-secondary">Logout</button></div><div className="mt-8 p-6 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl text-white"><h3 className="text-xl font-bold">Your selected sample course</h3><p>{state.course?.name||"No longer available"}</p><p className="mt-2 opacity-90">Classroom content and official enrollment are outside this demo.</p></div></>}
+ </div></div></div>;
 };
-
-export default DashboardPage; 
+export default DashboardPage;

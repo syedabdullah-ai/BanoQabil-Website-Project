@@ -1,8 +1,7 @@
 import { doc, getDoc } from "firebase/firestore";
-import { db } from "./config";
-
+import { auth, db } from "./config";
 export const getUserRole = async (uid) => {
-  const docRef = doc(db, "users", uid);
-  const snap = await getDoc(docRef);
-  return snap.data()?.role;
+  if (!db || !auth?.currentUser || auth.currentUser.uid !== uid) return null;
+  const snapshot = await getDoc(doc(db, "users", uid));
+  return snapshot.exists() ? snapshot.data().roleName : null;
 };
